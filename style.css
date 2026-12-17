@@ -1,58 +1,103 @@
 * {
-    margin: 0px;
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-
 
 body {
     background: linear-gradient(135deg, rgb(157, 1, 1), rgba(11, 11, 255, 0.8));
     width: 100%;
     min-height: 100vh;
+    /* Центровка содержимого относительно окна браузера */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: sans-serif;
 }
 
 @media (min-width: 1000px) {
-  body {
-    background: linear-gradient(135deg, rgb(248, 241, 26), rgba(1, 161, 17, 0.8));
-  }}
-
-.main_page {
-    vertical-align: top;
+    body {
+        background: linear-gradient(135deg, rgb(248, 241, 26), rgba(1, 161, 17, 0.8));
+    }
 }
-
 
 h1 {
+    position: absolute;
+    top: 20px;
     border-bottom: 1px double rgb(52, 5, 241);
     color: blue;
+    text-align: center;
 }
 
-.divline {
-    color: darkkhaki;
-    margin: 15px;
-    font-size: 30px;
-    border: 1px solid rgb(248, 241, 26);
-    display: inline-block;
+.counter-wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
 }
 
-/* далее идут стили кнопок*/
-
-.button_1, .button_2{
+/* Окошко отображения результата */
+.result {
     width: 200px;
     height: 100px;
-    background-color: rgb(42, 157, 165);
-    margin: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 48px;
+    font-weight: bold;
+    color: #000;
+    background-color: red; /* При нуле фон красный */
+    border: 2px solid blue;
+    border-radius: 5px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+.main_page {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* Стили кнопок с градиентом и скруглением 5px */
+.button_1, .button_2 {
+    width: 200px;
+    height: 100px;
+    background: linear-gradient(135deg, rgb(42, 157, 165), rgb(18, 82, 138));
     padding: 20px;
     color: rgb(239, 247, 8);
     font-weight: bold;
-    border-color: blue;
-    font-size:30px;
-    border-radius: 15px;
+    border: 2px solid blue;
+    font-size: 30px;
+    border-radius: 5px;
     box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.5);
-
+    cursor: pointer;
+    transition: 0.2s;
 }
 
-.button_1:hover, .button_2:hover {
-    background-color: rgb(245, 2, 2);
+.button_1:hover:not(:disabled), 
+.button_2:hover:not(:disabled) {
+    background: linear-gradient(135deg, rgb(245, 2, 2), rgb(160, 0, 0));
     color: rgb(52, 5, 241);
     border-color: rgb(241, 249, 5);
-
 }
 
+/* Стиль для заблокированной (неактивной) кнопки */
+.button_1:disabled, 
+.button_2:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+/* Нижнее окно для вывода сообщения */
+.divline {
+    min-height: 45px;
+    min-width: 420px;
+    padding: 10px 20px;
+    color: darkkhaki;
+    background-color: rgba(0, 0, 0, 0.6);
+    font-size: 24px;
+    text-align: center;
+    border: 1px solid rgb(248, 241, 26);
+    border-radius: 5px;
+}

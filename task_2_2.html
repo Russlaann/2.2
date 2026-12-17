@@ -1,22 +1,29 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ru">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <link rel="stylesheet" href="style.css">
-    <title>Document</title>
+    <title>Счетчик — Кейс-задача № 2</title>
 </head>
 <body>
-    <div class="main_page">
-        <h1>Это тестовое задание в рамках практики</h1>
-        <button class="button_1">Кнопка 1</button>
-        <button class="button_2">Кнопка 2</button>
-        <div class="divline">
-            <div>Превый див</div>
-            <div>Второй див</div>
-            <div>Третий див</div>
-            <div>Четвертый див</div>
+    <h1>Это тестовое задание в рамках практики</h1>
+
+    <!-- Общий контейнер для центровки всех интерактивных элементов -->
+    <div class="counter-wrapper">
+        <!-- Окошко отображения результата -->
+        <div class="result" id="result">0</div>
+
+        <!-- Кнопки управления -->
+        <div class="main_page">
+            <button class="button_1" id="btnPlus">Плюс</button>
+            <button class="button_2" id="btnMinus">Минус</button>
         </div>
+
+        <!-- Окно для сообщения об экстремальном значении -->
+        <div class="divline" id="messageBox"></div>
     </div>
+
+    <script src="script.js"></script>
 </body>
 </html>
